@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Counter</title>
+</head>
+<body style="text-align:center; background:gray;">
+
+  <h1 id="timer" style="font-size:60px; color:black;">00:00</h1>
+
+  <button id="plus">speed +</button>
+  <button id="reset">reset</button>
+  <button id="minus">speed -</button>
+
+  <script>
+    let sec = 0;
+    let speed = 1000;
+    let timer = setInterval(count, speed);
+
+    function count() {
+      sec++;
+      let m = Math.floor(sec / 60);
+      let s = sec % 60;
+      if(m < 10) m = "0" + m;
+      if(s < 10) s = "0" + s;
+      document.getElementById("timer").innerHTML = m + ":" + s;
+    }
+
+    function restart() {
+      clearInterval(timer);
+      timer = setInterval(count, speed);
+    }
+
+    document.getElementById("plus").onclick = function() {
+      speed = speed / 2;
+      if (speed < 100) speed = 100;
+      document.body.style.background = "lightgreen";
+      document.getElementById("timer").style.color = "red";
+      restart();
+    }
+
+    document.getElementById("minus").onclick = function() {
+      speed = speed * 2;
+      document.body.style.background = "lightcoral";
+      document.getElementById("timer").style.color = "green";
+      restart();
+    }
+
+    document.getElementById("reset").onclick = function() {
+      clearInterval(timer);
+      sec = 0;
+      speed = 1000;
+      document.getElementById("timer").innerHTML = "00:00";
+      document.body.style.background = "gray";
+      document.getElementById("timer").style.color = "black";
+      timer = setInterval(count, speed);
+    }
+  </script>
+</body>
+</html>
